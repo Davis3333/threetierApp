@@ -1,0 +1,20 @@
+const mysql = require('mysql2');
+require('dotenv').config();
+
+// INTENTIONAL ISSUE: wrong env variable names possible
+const connection = mysql.createConnection({
+    host: process.env.DB_HOST || "wrong-host",
+    user: process.env.DB_USER || "admin",
+    password: process.env.DB_PASS || "wrong-pass",
+    database: process.env.DB_NAME || "testdb"
+});
+
+connection.connect((err) => {
+    if (err) {
+        console.error("DB Connection Failed:", err);
+    } else {
+        console.log("Connected to DB");
+    }
+});
+
+module.exports = connection;
